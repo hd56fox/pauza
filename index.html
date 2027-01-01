@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Pauză</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Atlas, istorie, ziua în istorie și bune maniere, pentru câteva minute de pauză.">
+<meta property="og:title" content="Pauză">
+<meta property="og:description" content="Atlas, istorie, ziua în istorie și bune maniere, pentru câteva minute de pauză.">
+<meta name="theme-color" content="#14202b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pauză">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  background: #14202b;
+  color: #fff;
+  font: 17px/1.35 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid #ffcf4a; outline-offset: -3px; }
+
+/* pagina de start */
+#start { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
+header { display: flex; align-items: center; gap: 14px; padding: 16px 20px 14px; }
+header img { width: 52px; height: 52px; border-radius: 12px; }
+h1 { margin: 0; font-size: 30px; line-height: 1.05; font-weight: 800; }
+#data { color: #b9c8d4; }
+#lista { flex: 1; display: grid; grid-auto-rows: minmax(118px, 1fr); }
+#lista a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 40% 14px 20px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+#lista b { font-size: 25px; line-height: 1.1; }
+#lista span { margin-top: 5px; font-size: 16px; }
+#lista svg { position: absolute; right: 0; top: 0; height: 100%; width: 42%; }
+#inst { background: #14202b; padding: 12px 20px; }
+#inst button { width: 100%; min-height: 50px; border-radius: 10px; background: #ffcf4a; color: #14202b; font-weight: 700; }
+#inst p { margin: 0; color: #dbe5ec; font-size: 16px; }
+
+/* un program deschis */
+#prog { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#sus { display: flex; align-items: center; min-height: 46px; }
+#sus button { min-height: 46px; padding: 0 16px 0 12px; font-weight: 700; }
+#sus span { color: #b9c8d4; }
+iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+
+@media (min-width: 760px) {
+  #lista { grid-template-columns: 1fr 1fr; }
+  #lista b { font-size: 34px; }
+  #lista a { padding-left: 36px; }
+}
+</style>
+</head>
+<body>
+
+<main id="start">
+  <header>
+    <img src="icon-192.png" alt="">
+    <div>
+      <h1>Pauză</h1>
+      <div id="data"></div>
+    </div>
+  </header>
+  <div id="lista"></div>
+  <div id="inst" hidden></div>
+</main>
+
+<div id="prog" hidden>
+  <div id="sus"><button id="inapoi">&#8249; Pauză</button><span id="titlu"></span></div>
+</div>
+
+<script>
+// ------------------------------------------------------------
+// LISTA PROGRAMELOR. Pentru unul nou: urci fisierul HTML si adaugi aici un bloc.
+// ------------------------------------------------------------
+var PROGRAME = [
+  {
+    id: 'atlas',
+    fisier: 'atlas_geografie.html',
+    nume: 'Atlas de geografie',
+    text: 'Râuri, munți, mări, capitale, steaguri',
+    fond: '#1f6aa5',
+    desen: '<circle cx="95" cy="62" r="52" fill="#8fd0f0"/><path d="M62 30q22-16 36-6 4 12-10 16-4 12-16 12-16-6-10-22zM100 58q20-8 34 4 0 22-16 34-12-2-12-16-14-8-6-22zM52 78q12-4 18 6 0 12-8 16-10-8-10-22z" fill="#4f9a4a"/><ellipse cx="95" cy="62" rx="22" ry="52" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M43 62h104" stroke="#fff" stroke-width="2" opacity=".7"/>'
+  },
+  {
+    id: 'istorie',
+    fisier: 'firul_istoriei.html',
+    nume: 'Firul istoriei',
+    text: 'Lumea și România, războaie, conducători',
+    fond: '#7a1f33',
+    desen: '<path d="M40 40l56-28 56 28z" fill="#f2b632"/><path d="M44 40h104v9H44zM38 100h116v11H38z" fill="#f7d484"/><path d="M52 50h14v50H52zM78 50h14v50H78zM104 50h14v50h-14zM130 50h14v50h-14z" fill="#fff1cf"/><path d="M62 50h4v50h-4zM88 50h4v50h-4zM114 50h4v50h-4zM140 50h4v50h-4z" fill="#d9b25c"/>'
+  },
+  {
+    id: 'ziua',
+    fisier: 'ziua_in_istorie.html',
+    nume: 'Ziua în istorie',
+    text: 'Ce s-a întâmplat într-o zi ca azi',
+    fond: '#0b6155',
+    desen: '<rect x="48" y="20" width="94" height="92" rx="8" fill="#fff"/><path d="M48 28q0-8 8-8h78q8 0 8 8v16H48z" fill="#e0523f"/><path d="M68 12v16M122 12v16" stroke="#0a3f38" stroke-width="7" stroke-linecap="round"/><text x="95" y="96" text-anchor="middle" font-size="46" font-weight="800" fill="#14202b" font-family="Arial">@ZI@</text>'
+  },
+  {
+    id: 'maniere',
+    fisier: 'bune_maniere.html',
+    nume: 'Bune maniere',
+    text: 'La masă, în vizită, și de unde vin obiceiurile',
+    fond: '#99600a',
+    desen: '<circle cx="95" cy="62" r="42" fill="#fff"/><circle cx="95" cy="62" r="28" fill="#f3e7d3"/><path d="M30 20v24q0 8 7 10v56h7V54q7-2 7-10V20h-4v22h-4V20h-5v22h-4V20z" fill="#3a2302"/><path d="M146 20q14 10 12 44h-6v46h-6z" fill="#3a2302"/>'
+  }
+];
+
+function $(id) { return document.getElementById(id); }
+var azi = new Date();
+
+$('data').textContent = azi.toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+$('lista').innerHTML = PROGRAME.map(function (p) {
+  return '<a href="#' + p.id + '" style="background:' + p.fond + '">' +
+    '<b>' + p.nume + '</b><span>' + p.text + '</span>' +
+    '<svg viewBox="20 0 145 124" aria-hidden="true">' + p.desen.replace('@ZI@', azi.getDate()) + '</svg></a>';
+}).join('');
+
+// ---------- deschide / inchide un program (merge si butonul Inapoi al telefonului) ----------
+var dinStart = false;
+function arata() {
+  var p = PROGRAME.filter(function (x) { return '#' + x.id === location.hash; })[0];
+  var vechi = document.querySelector('iframe');
+  if (vechi) vechi.remove();
+  $('start').hidden = !!p;
+  $('prog').hidden = !p;
+  document.title = p ? p.nume : 'Pauză';
+  if (!p) return;
+  $('titlu').textContent = p.nume;
+  var f = document.createElement('iframe');
+  f.title = p.nume;
+  f.onload = function () {
+    // legaturile spre alte site-uri se deschid separat, nu in cadru
+    try {
+      f.contentDocument.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (a && a.origin !== location.origin && /^http/.test(a.href)) {
+          e.preventDefault();
+          window.open(a.href, '_blank', 'noopener');
+        }
+      });
+    } catch (x) {}
+  };
+  f.src = p.fisier;
+  $('prog').appendChild(f);
+}
+$('lista').addEventListener('click', function () { dinStart = true; });
+$('inapoi').onclick = function () {
+  if (dinStart) { dinStart = false; history.back(); }
+  else location.replace('#');
+};
+window.addEventListener('hashchange', arata);
+arata();
+
+// ---------- iconita pe ecran ----------
+var instalat = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+var iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (!instalat && iphone) {
+  $('inst').innerHTML = '<p><b>Vrei iconiță pe ecran?</b> În Safari apasă Partajează, apoi „Adaugă la ecranul principal”.</p>';
+  $('inst').hidden = false;
+}
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  $('inst').innerHTML = '<button>Pune iconița pe ecran</button>';
+  $('inst').hidden = false;
+  $('inst').firstChild.onclick = function () {
+    $('inst').hidden = true;
+    e.prompt();
+  };
+});
+window.addEventListener('appinstalled', function () { $('inst').hidden = true; });
+
+// ---------- mers fara internet ----------
+if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') {
+  navigator.serviceWorker.register('sw.js').then(function () {
+    return navigator.serviceWorker.ready;
+  }).then(function (r) {
+    r.active.postMessage(PROGRAME.map(function (p) { return p.fisier; }));
+  }).catch(function () {});
+}
+</script>
+</body>
+</html>

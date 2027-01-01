@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bune maniere</title>
+<meta name="claude:search" content="Ghid interactiv de bune maniere în limba română, cu istoria obiceiurilor. O masă festivă desenată pe fond vișiniu, unde atingi tacâmurile și paharele ca să afli la ce folosesc, reguli pe situații cu căutare, o cronologie, obiceiuri din alte țări și un test cu întrebări schimbate la fiecare rundă. Good manners and etiquette guide, table setting, quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1c0b11);
+--ink:light-dark(#2a1018,#f7e9ed);
+--soft:light-dark(#6b4a54,#cfb0b9);
+--line:light-dark(#e6d3d9,#4a2430);
+--tint:light-dark(#fbf0f3,#2b121a);
+--wine:#7a1230;
+--gold:#f4c33c;
+--link:light-dark(#7a1230,#ff9db5)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",Segoe UI,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(29px,4.5vw,40px)}
+h3{margin:0 0 6px;font-size:19px;line-height:1.3}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(30px,5vw,60px) max(16px,calc((100% - 1160px)/2))}
+.wine{background:var(--wine);color:#fff}
+.tint{background:var(--tint)}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:2px solid currentColor;border-radius:8px;background:none;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,g:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gold{background:var(--gold);color:#2a1018;border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;gap:4px 20px;flex-wrap:wrap;margin-bottom:20px}
+nav a{color:#fff;font-weight:600;padding:9px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+#masa{width:100%;display:block}
+#masa g[data-i]{cursor:pointer}
+#masa .hit{fill:transparent}
+#masa .on .hit{fill:rgba(244,195,60,.32);stroke:#f4c33c;stroke-width:3}
+#masa text{fill:#fff;font:600 17px "Source Sans 3",sans-serif;text-anchor:middle;pointer-events:none}
+.fisa{min-height:250px}
+.fisa h2{font-size:28px;color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){
+.hero{grid-template-columns:minmax(0,1fr);gap:14px}
+#masa text{display:none}
+}
+</style>
+<header class="band wine">
+<nav>
+<a href="#semne">Tacâmuri</a>
+<a href="#reguli">Reguli</a>
+<a href="#istorie">Istorie</a>
+<a href="#lume">În lume</a>
+<a href="#test">Test</a>
+</nav>
+<h1>Bune maniere și de unde vin ele</h1>
+<p>Atinge orice obiect de pe masă ca să afli la ce folosește și ce poveste are.</p>
+<div class="hero">
+<svg id="masa" viewBox="0 0 720 500" role="group" aria-label="Masă festivă aranjată"></svg>
+<div class="fisa">
+<div id="fisa" aria-live="polite"></div>
+<div class="row">
+<button id="inapoi">Înapoi</button>
+<button id="inainte" class="gold">Următorul</button>
+</div>
+</div>
+</div>
+</header>
+
+<style>
+.semne{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:20px}
+.semne svg{width:100%;max-width:210px;display:block;margin-bottom:10px}
+.semne p{margin:0}
+</style>
+<section class="band" id="semne">
+<h2>Tacâmurile vorbesc cu ospătarul</h2>
+<p>Gândește-te la farfurie ca la un ceas. Nu trebuie să spui nimic, ajunge poziția.</p>
+<div class="semne" id="lista-semne"></div>
+</section>
+
+<style>
+.filtre{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.filtre button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.filtre button{border-color:var(--line)}
+#cauta{width:100%;max-width:460px;min-height:46px;padding:8px 14px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-size:17px}
+#lista-reguli{columns:2;column-gap:44px}
+.regula{break-inside:avoid;padding:16px 0;border-top:1px solid var(--line)}
+.regula p{margin:0 0 6px}
+summary{cursor:pointer;font-weight:600;color:var(--link);padding:9px 0}
+.cert{display:inline-block;font-size:14px;font-weight:700;padding:1px 9px;border-radius:5px;margin-bottom:6px}
+.atestat{background:#1f5f46;color:#fff}
+.legenda{background:var(--gold);color:#2a1018}
+.uzanta{background:var(--line);color:var(--ink)}
+@media(max-width:760px){#lista-reguli{columns:1}}
+</style>
+<section class="band tint" id="reguli">
+<h2>Ce se face, în fiecare situație</h2>
+<p>La fiecare regulă poți deschide povestea ei. <b>Atestat</b> înseamnă că există documente vechi, <b>legendă</b> că povestea circulă mult, dar nu e dovedită, iar <b>uzanță</b> că e o convenție practică.</p>
+<label for="cauta"><b>Caută o regulă</b></label><br>
+<input id="cauta" type="search" placeholder="de exemplu: flori, telefon, pâine">
+<div class="filtre" id="filtre"></div>
+<p id="cate" aria-live="polite"></p>
+<div id="lista-reguli"></div>
+</section>
+
+<style>
+.timp{margin-top:22px;border-left:4px solid var(--gold);padding-left:22px}
+.timp div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 24px;padding:14px 0}
+.timp b{font:700 25px/1.2 "Playfair Display",Georgia,serif;color:var(--gold)}
+.timp p{margin:0}
+@media(max-width:640px){.timp div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band wine" id="istorie">
+<h2>Peste 4000 de ani de „nu vorbi cu gura plină”</h2>
+<div class="timp" id="lista-timp"></div>
+</section>
+
+<style>
+.lume{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 36px;margin-top:16px}
+.lume div{border-top:1px solid var(--line);padding:14px 0}
+.lume p{margin:0}
+</style>
+<section class="band" id="lume">
+<h2>Politicos aici, nepoliticos dincolo</h2>
+<p>Sunt obiceiuri generale. Oamenii diferă, iar un străin care încearcă e iertat aproape peste tot.</p>
+<div class="lume" id="lista-lume"></div>
+</section>
+
+<style>
+#zona-test{max-width:760px;min-height:360px}
+.rasp{display:grid;gap:10px;margin:16px 0}
+.rasp button{text-align:left;border-color:var(--line);background:var(--bg);font-weight:400}
+.rasp button:disabled{cursor:default}
+.rasp .bun{background:#1f5f46;color:#fff;border-color:#1f5f46}
+.rasp .rau{background:#a3182f;color:#fff;border-color:#a3182f}
+.bara{height:8px;background:var(--line);border-radius:4px;margin-bottom:18px}
+.bara i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.scor{font:700 64px/1 "Playfair Display",Georgia,serif;color:var(--link)}
+.surse{font-size:15px;color:var(--soft)}
+.surse a{color:var(--link)}
+</style>
+<section class="band tint" id="test">
+<h2>Test: cei șapte ani de acasă</h2>
+<div id="zona-test"></div>
+</section>
+
+<footer class="band surse">
+<p>Regulile urmează codul clasic european, așa cum se practică în România. Alte manuale pot da variante diferite.</p>
+<p>Surse pentru partea de istorie:
+<a href="https://www.history.com/articles/what-is-the-origin-of-the-handshake">History.com, strângerea de mână</a>,
+<a href="https://www.nationalgeographic.com/culture/article/table-manners">National Geographic, manierele la masă</a>,
+<a href="https://www.nationalgeographic.com/history/history-magazine/article/table-manners-renaissance-catherine-de-medici">National Geographic, Renașterea</a>,
+<a href="https://en.wikipedia.org/wiki/Clinking_glasses">Wikipedia, ciocnitul paharelor</a>,
+<a href="https://gulfnews.com/food/the-colourful-evolution-of-spoons-forks-and-knives-1.1628267007341">Gulf News, tacâmurile</a>.
+Restul vine din cunoștințe generale, neverificate una câte una.</p>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+/* ---------- MASA ---------- */
+const furca = (x, y, h) =>
+  `<path d="M${x-10} ${y}v34q0 14 7 16v${h-50}q3 5 6 0v${-(h-50)}q7-2 7-16v-34h-3v30h-4v-30h-3v30h-4v-30h-3v30h-3v-30z" fill="#e4e8ec"/>`;
+const cutit = (x, y, h) =>
+  `<path d="M${x+6} ${y}q-14 10-14 ${h*.5}h9v${h*.5}h5z" fill="#e4e8ec"/>
+   <path d="M${x+1} ${y+h*.5}h5v${h*.5}h-5z" fill="#b9c1c9"/>`;
+const lingura = (x, y, h) =>
+  `<ellipse cx="${x}" cy="${y+24}" rx="14" ry="24" fill="#e4e8ec"/>
+   <ellipse cx="${x-2}" cy="${y+22}" rx="8" ry="16" fill="#c3cad1"/>
+   <path d="M${x-3} ${y+46}h6v${h-46}h-6z" fill="#e4e8ec"/>`;
+const disc = (x, y, r) =>
+  `<circle cx="${x+5}" cy="${y+8}" r="${r}" fill="#4d0a1e"/>
+   <circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>
+   <circle cx="${x}" cy="${y}" r="${r*.9}" fill="none" stroke="#f4c33c" stroke-width="2"/>
+   <circle cx="${x}" cy="${y}" r="${r*.68}" fill="#f0eef0"/>`;
+const pahar = (x, y, r, c) =>
+  `<circle cx="${x+4}" cy="${y+7}" r="${r}" fill="#4d0a1e"/>
+   <circle cx="${x}" cy="${y}" r="${r}" fill="#dfe9ee"/>
+   <circle cx="${x}" cy="${y}" r="${r*.8}" fill="${c}"/>
+   <path d="M${x-r*.5} ${y-r*.25}a${r*.55} ${r*.55} 0 0 1 ${r*.5} ${-r*.35}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+
+// nume, eticheta, zona [x,y,latime,inaltime], pozitie eticheta, desen, folosire, poveste
+const OBIECTE = [
+  ['Farfuria principală', 'Farfuria', [222,152,276,276], [360,452], disc(360,290,130),
+   'Stă la circa doi centimetri de marginea mesei. Supa se servește într-o farfurie adâncă pusă peste ea.',
+   'În Evul Mediu carnea se punea adesea pe o felie groasă de pâine veche, folosită pe post de farfurie, uneori la doi oameni.'],
+  ['Furculița principală', 'Friptură', [180,186,36,214], [198,442], furca(198,192,200),
+   'Se ține în stânga, cu cuțitul în dreapta. Tacâmurile se iau dinspre exterior spre farfurie, la fiecare fel.',
+   'Când o prințesă bizantină a mâncat cu furculița la Veneția, în secolul al XI-lea, clerul s-a scandalizat: Dumnezeu ne dăduse deja degete.'],
+  ['Furculița de aperitiv', 'Aperitiv', [136,206,36,194], [150,420], furca(154,212,180),
+   'E mai mică și stă în exterior, pentru că se folosește prima.',
+   'Regula „din afară spre înăuntru” are sens abia de când felurile vin pe rând, servire numită „à la russe”, răspândită în secolul al XIX-lea. Înainte, multe feluri stăteau pe masă deodată.'],
+  ['Șervetul', 'Șervet', [28,216,92,180], [70,420],
+   '<path d="M40 232h76v164h-76z" fill="#4d0a1e"/><path d="M34 224h76v164h-76z" fill="#fff"/><path d="M72 224v164M34 306h76" stroke="#d9cfd3" stroke-width="2"/>',
+   'Se desface pe genunchi după ce ne așezăm. Dacă ne ridicăm puțin, îl lăsăm pe scaun. La final îl punem în stânga farfuriei, neîmpăturit perfect.',
+   'Erasmus recomanda în 1530 ca șervetul să fie pus pe umărul stâng sau pe brațul stâng.'],
+  ['Farfurioara de pâine', 'Pâine', [38,46,144,134], [110,196],
+   disc(110,112,58) + '<path d="M78 118q0-26 32-26t32 26q0 14-12 14h-40q-12 0-12-14z" fill="#c9853c"/><path d="M92 100l8 14M108 97l8 16M124 100l7 13" stroke="#f3d29c" stroke-width="4" stroke-linecap="round"/>',
+   'Cea din stânga e a ta. Pâinea se rupe cu mâna, bucățică cu bucățică, nu se taie cu cuțitul și nu se mușcă din felie.',
+   'Pâinea ruptă și împărțită e un gest mult mai vechi decât tacâmurile și are și sens religios, de aici respectul pentru ea.'],
+  ['Tacâmurile de desert', 'Desert', [252,60,216,78], [360,50],
+   `<g transform="translate(265 122) rotate(-90)">${lingura(20,0,180)}</g><g transform="translate(455 104) rotate(90)">${furca(20,0,180)}</g>`,
+   'Stau deasupra farfuriei: lingurița cu mânerul spre dreapta, furculița cu mânerul spre stânga. Se coboară când vine desertul.',
+   'La început desertul însemna momentul când masa era strânsă: franțuzescul „desservir” înseamnă chiar a strânge masa.'],
+  ['Paharul de apă', 'Apă', [480,78,84,84], [522,178], pahar(522,120,36,'#a9d6ea'),
+   'E cel mai mare și stă deasupra vârfului cuțitului. Paharele sunt mereu în dreapta.',
+   'Un truc: farfurioara de pâine la stânga, băutura la dreapta. Așa nu mai iei paharul vecinului.'],
+  ['Paharul de vin roșu', 'Roșu', [562,28,84,84], [604,20], pahar(604,70,34,'#8f1330'),
+   'E mai larg, ca să respire vinul. Se umple cam o treime.',
+   'Se spune că ciocnim ca să ne stropim vinul dintr-un pahar în altul și să dovedim că nu e otrăvit. E o legendă: originea reală a gestului nu se cunoaște.'],
+  ['Paharul de vin alb', 'Alb', [626,108,78,78], [665,204], pahar(665,146,30,'#f3dc86'),
+   'Se ține de picior, ca vinul să rămână rece. Se bea cu gura ștearsă de șervet, ca să nu rămână urme.',
+   'Cuvântul englezesc „toast” vine de la bucata de pâine prăjită pusă odinioară în vin, pentru gust.'],
+  ['Cuțitul', 'Cuțit', [510,186,38,214], [529,420], cutit(530,192,200),
+   'Stă în dreapta, cu tăișul spre farfurie. Nu se duce niciodată la gură. Mâncarea se taie pe rând, nu toată odată.',
+   'În 1669 Ludovic al XIV-lea a cerut cuțite de masă cu vârful rotunjit. Se povestește că Richelieu făcuse deja asta, sătul de oaspeții care se scobeau în dinți cu cuțitul.'],
+  ['Lingura de supă', 'Supă', [560,206,44,194], [588,420], lingura(582,212,180),
+   'Se umple mișcând-o dinspre noi spre marginea opusă și se soarbe fără zgomot. Nu suflăm în supă, așteptăm puțin.',
+   'Lingura e mult mai veche decât furculița. Secole la rând, oaspeții și-au adus de acasă propriul cuțit.']
+];
+let ob = 0;
+$('masa').innerHTML = OBIECTE.map((o, i) =>
+  `<g data-i="${i}" tabindex="0" role="button" aria-label="${o[0]}">
+   <rect class="hit" x="${o[2][0]}" y="${o[2][1]}" width="${o[2][2]}" height="${o[2][3]}" rx="12"/>
+   ${o[4]}
+   <text x="${o[3][0]}" y="${o[3][1]}">${o[1]}</text>
+   </g>`).join('');
+const arata = i => {
+  ob = (i + OBIECTE.length) % OBIECTE.length;
+  const o = OBIECTE[ob];
+  document.querySelectorAll('#masa g[data-i]').forEach((g, k) => g.classList.toggle('on', k === ob));
+  $('fisa').innerHTML =
+    `<h2>${o[0]}</h2>
+     <p>${o[5]}</p>
+     <p><b>Povestea:</b> ${o[6]}</p>`;
+};
+$('masa').addEventListener('click', e => {
+  const g = e.target.closest('g[data-i]');
+  if (g) arata(+g.dataset.i);
+});
+$('masa').addEventListener('keydown', e => {
+  const g = e.target.closest('g[data-i]');
+  if (g && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    arata(+g.dataset.i);
+  }
+});
+$('inapoi').onclick = () => arata(ob - 1);
+$('inainte').onclick = () => arata(ob + 1);
+
+/* ---------- SEMNELE TACAMURILOR ---------- */
+const semn = (a, b) =>
+  `<svg viewBox="0 0 200 200" aria-hidden="true">
+   <circle cx="100" cy="100" r="96" fill="#7a1230"/>
+   <circle cx="100" cy="100" r="84" fill="#fff"/>
+   <circle cx="100" cy="100" r="58" fill="#f0e6e9"/>
+   <g style="filter:brightness(.55)">
+   <g transform="${a}">${furca(0, 0, 100)}</g>
+   <g transform="${b}">${cutit(0, 0, 100)}</g>
+   </g>
+   </svg>`;
+const SEMNE = [
+  ['Fac o pauză', 'translate(90 58) rotate(28)', 'translate(110 58) rotate(-28)',
+   'Furculița și cuțitul ca un V întors, cu vârfurile unul spre altul. Farfuria rămâne la tine.'],
+  ['Am terminat', 'translate(74 78) rotate(-38)', 'translate(96 64) rotate(-38)',
+   'Paralele, cu mânerele spre ora patru sau cinci, tăișul cuțitului spre tine. Farfuria se poate lua.'],
+  ['Așa nu', 'translate(76 112) rotate(48)', 'translate(124 112) rotate(-48)',
+   'Sprijinite pe marginea farfuriei cu mânerele pe masă, ca vâslele la barcă. Odată folosite, tacâmurile nu mai ating fața de masă.']
+];
+$('lista-semne').innerHTML = SEMNE.map(s =>
+  `<div>${semn(s[1], s[2])}<h3>${s[0]}</h3><p>${s[3]}</p></div>`).join('');
+
+/* ---------- REGULI: situatie, regula, ce faci, poveste, certitudine ---------- */
+const R = [
+  ['Salut', 'Cine salută primul', 'Bărbatul salută femeia, cel tânăr pe cel în vârstă, iar cine intră într-o încăpere îi salută primul pe cei dinăuntru. Dacă nu ești sigur, salută tu: nu greșești niciodată.', 'Cel care vine era cel care trebuia să arate că vine cu gânduri bune. Ordinea reflectă vechile ranguri sociale.', 'uzanta'],
+  ['Salut', 'Cine întinde mâna primul', 'Femeia, persoana în vârstă sau superiorul. Celălalt așteaptă. Strângerea e fermă și scurtă, cu privirea în ochi și fără cealaltă mână în buzunar.', 'Un relief din secolul al IX-lea î.Hr. îl arată pe regele asirian Salmanasar al III-lea dând mâna cu un rege babilonian, ca semn de alianță. Că gestul ar fi apărut ca să arăți că n-ai armă e o explicație răspândită, dar nedovedită.', 'atestat'],
+  ['Salut', 'Sărutul mâinii', 'Bărbatul se apleacă spre mână, nu trage mâna spre el, iar sărutul e mai mult schițat. Tradițional nu se face pe stradă și nici peste mănușă. Azi e opțional.', 'Gestul vine din semnele de supunere față de seniori și clerici și a devenit galanterie la curțile europene. În Europa Centrală s-a păstrat mai mult, iar la noi a rămas în salutul „Sărut mâna”.', 'atestat'],
+  ['Salut', 'Cum faci prezentările', 'Îl prezinți pe cel tânăr celui în vârstă, bărbatul femeii, colegul nou șefului. Cel mai important află primul cu cine vorbește.', 'E logica de la curte: nimeni nu era adus în fața regelui fără să fie anunțat.', 'uzanta'],
+  ['Salut', 'Scoaterea pălăriei', 'Bărbatul își scoate pălăria sau șapca în casă, la masă și în biserică. Pe stradă ajunge s-o ridice puțin.', 'Se spune că vine de la cavalerii care își ridicau viziera ca să fie recunoscuți. Frumos, dar nedovedit. Sigur e că descoperirea capului era semn de respect încă din Evul Mediu.', 'legenda'],
+  ['Salut', 'Dumneavoastră sau tu', 'Trecerea la „tu” o propune persoana mai în vârstă, femeia sau superiorul. Până atunci rămâi la „dumneavoastră”.', '„Dumneavoastră” vine din „domnia voastră”, formula cu care te adresai unui domn.', 'atestat'],
+  ['Masă', 'Când începi să mănânci', 'După ce toți sunt serviți și gazda a început. La o masă mare, gazda poate invita oaspeții să înceapă, ca să nu se răcească.', 'Învățăturile egiptene ale lui Ptahhotep, de acum peste 4000 de ani, îi sfătuiau deja pe invitați să ia ce li se dă și să nu se holbeze la gazdă.', 'atestat'],
+  ['Masă', 'Coatele nu stau pe masă', 'Încheieturile se sprijină pe marginea mesei, coatele rămân pe lângă corp. Între feluri, la o discuție, azi se iartă.', 'Sfatul e foarte vechi: Cartea lui Isus Sirah, din Vechiul Testament, pomenește deja rușinea de a sta cu cotul la masă. La ospețele medievale înghesuite era și o problemă de loc.', 'atestat'],
+  ['Masă', 'Nu vorbi cu gura plină', 'Ia bucăți mici, ca să poți răspunde repede. Dacă ești întrebat, termini de mestecat fără grabă.', 'Apare negru pe alb la Erasmus din Rotterdam, în cartea lui de maniere pentru copii din 1530.', 'atestat'],
+  ['Masă', 'Ciocnitul paharelor', 'Te uiți în ochii celuilalt și ciocnești ușor. La o masă mare ajunge să ridici paharul, fără să te întinzi peste farfurii.', 'Povestea cu otrava și cea cu alungarea duhurilor rele circulă peste tot. Istoricii spun cinstit că originea nu se cunoaște.', 'legenda'],
+  ['Masă', 'Sarea și piperul', 'Guști întâi, apoi pui sare. Dacă le ceri, nu te întinzi: rogi vecinul să ți le dea.', 'Sarea a fost multă vreme scumpă. La mesele mari englezești, locul față de solniță arăta rangul oaspetelui.', 'atestat'],
+  ['Masă', '„Poftă bună”', 'La noi se spune firesc, de obicei de către gazdă. La mesele foarte protocolare se omite.', 'Codul strict considera că la o masă bună nu se vorbește despre poftă și digestie.', 'uzanta'],
+  ['Masă', 'Scobitoarea și rujul', 'Nu la masă, nici cu mâna la gură. Te scuzi și mergi la baie.', 'Anecdota spune că Richelieu a pus să se rotunjească vârfurile cuțitelor tocmai fiindcă oaspeții se scobeau cu ele în dinți.', 'legenda'],
+  ['Restaurant', 'Cine intră primul', 'Bărbatul, apoi ține ușa. La ieșire iese prima femeia. În alte clădiri, femeia intră prima.', 'Explicația obișnuită: în crâșmele de altădată bărbatul verifica întâi dacă locul e sigur.', 'legenda'],
+  ['Restaurant', 'Cum chemi ospătarul', 'Contact vizual și mâna ridicată discret, sau „Vă rog”. Fără fluierat, pocnit din degete sau „Băiatu’!”.', 'Restaurantul modern, cu meniu și mese separate, a apărut la Paris în a doua jumătate a secolului al XVIII-lea.', 'atestat'],
+  ['Restaurant', 'Cine plătește', 'Cel care a invitat. Nota se achită discret, fără comentarii despre preț.', 'Continuă vechea lege a ospitalității: gazda poartă grija mesei.', 'uzanta'],
+  ['Restaurant', 'Bacșișul', 'În România se lasă de obicei cam 10%, dacă ești mulțumit. Verifică întâi dacă nu e deja trecut pe notă.', 'Cuvântul vine din turcescul „bahșiș”, luat la rândul lui din persană, unde înseamnă dar.', 'atestat'],
+  ['Vizită', 'Când ajungi', 'La ora fixată sau cu cinci-zece minute mai târziu, nu mai devreme: gazda poate nu e gata. Dacă întârzii mai mult, dai telefon.', '„Punctualitatea e politețea regilor” e o vorbă atribuită lui Ludovic al XVIII-lea al Franței.', 'atestat'],
+  ['Vizită', 'Florile', 'Număr impar, oferite cu mâna dreaptă și fără hârtie. Celofanul decorativ poate rămâne. Trandafirii roșii înseamnă dragoste.', 'La noi și în mare parte din Europa de Est, numărul par e pentru înmormântare. În alte țări, o duzină de trandafiri e perfect normală.', 'uzanta'],
+  ['Vizită', 'Te descalți sau nu?', 'Gazda hotărăște. Întrebi din priviri și faci ca ea. La o petrecere cu ținută elegantă, gazda atentă nu cere descălțatul.', 'Obiceiul e mai puternic acolo unde se stătea pe covoare sau iernile sunt pline de noroi: Orient, Japonia, Scandinavia, Europa de Est.', 'uzanta'],
+  ['Vizită', 'Cadoul primit', 'Îl deschizi de față cu cel care l-a adus și mulțumești, chiar dacă îl ai deja. Dacă aduci vin, nu te supăra că gazda nu îl deschide pe loc.', 'În China și Japonia e adesea invers: cadoul se lasă deoparte, ca nimeni să nu fie pus în încurcătură.', 'uzanta'],
+  ['Vizită', 'Când pleci', 'După cafea și desert mai stai puțin, apoi pleci fără să lungești despărțirea în ușă. A doua zi un mesaj de mulțumire face impresie.', 'În secolul al XIX-lea vizitele de politețe aveau durată fixă, cam un sfert de oră, iar musafirul lăsa la plecare o carte de vizită.', 'uzanta'],
+  ['Stradă', 'Cine merge spre carosabil', 'Bărbatul merge pe partea dinspre stradă, iar femeia sau copilul spre clădiri.', 'Explicația obișnuită sunt trăsurile, noroiul și lăturile aruncate în drum. Astăzi are sens din cauza mașinilor.', 'legenda'],
+  ['Stradă', 'Ușa, liftul, autobuzul', 'Întâi ies cei dinăuntru, apoi intri. Ții ușa celui din spate, oricine ar fi. Cedezi locul vârstnicilor, gravidelor și celor cu copii mici.', 'Aici manierele sunt pur practice: dacă intri peste cei care ies, nu mai trece nimeni.', 'uzanta'],
+  ['Stradă', 'Când cineva strănută', 'Spui „Sănătate!” o dată. Cel care strănută își acoperă gura cu batista sau cu cotul și zice „mulțumesc”.', 'Urarea e veche: Pliniu cel Bătrân se întreba deja în secolul I de ce o facem. Legătura cu papa Grigore cel Mare și ciuma din anul 590 e o tradiție nedovedită.', 'atestat'],
+  ['Stradă', 'Mâna la gură când caști', 'Acoperi gura și întorci puțin capul. Dacă ești în discuție, îți ceri scuze.', 'Credința populară spunea că prin gura deschisă iese sufletul sau intră duhurile rele. E greu de spus dacă regula vine de acolo sau din simpla bună-cuviință.', 'legenda'],
+  ['Stradă', 'Teatru și concert', 'Ajungi din timp. Când treci pe rând, mergi cu fața spre cei așezați și mulțumești. Telefonul e închis, nu doar pe silențios.', 'În secolul al XVIII-lea la operă se mânca, se vorbea și se făceau vizite între loje. Liniștea în sală s-a impus abia în secolul al XIX-lea.', 'atestat'],
+  ['Telefon', 'Când suni', 'De obicei între 9 și 21. Te prezinți, apoi întrebi dacă poate vorbi. Dacă se întrerupe, sună din nou cel care a sunat primul.', 'Alexander Graham Bell voia să se răspundă cu „ahoy”. A câștigat „hello”, susținut de Edison, din care avem și noi pe „alo”, prin franceză.', 'atestat'],
+  ['Telefon', 'Telefonul la masă', 'Nu pe masă, nici cu ecranul în jos. Dacă aștepți un apel important, anunți dinainte și ieși ca să vorbești.', 'Regulă nouă, principiu vechi: cel din fața ta are întâietate.', 'uzanta'],
+  ['Telefon', 'Mesaje și e-mail', 'Salut, subiect clar, frază scurtă, mulțumesc. Majusculele înseamnă țipat. Mesajul vocal lung se trimite doar cui îl acceptă.', 'Regulile de pe internet au primit numele „netiquette” încă din anii 1980-1990.', 'atestat'],
+  ['Telefon', 'Poze cu alții', 'Întrebi înainte să publici o poză cu cineva, mai ales cu copii. Dacă ți se cere, o ștergi fără discuții.', 'Primele aparate foto portabile, de pe la 1890, au stârnit exact aceeași supărare în ziare.', 'atestat'],
+  ['Evenimente', 'Invitația cu R.S.V.P.', 'Răspunzi repede și clar, da sau nu. Gazda are de comandat mâncare și de făcut locuri.', 'Prescurtarea vine din franceză: „Répondez s’il vous plaît”, adică răspundeți, vă rog.', 'atestat'],
+  ['Evenimente', 'La nuntă', 'Nu te îmbraci în alb, ca să nu concurezi mireasa. Felicitările le primesc întâi mirii, apoi părinții și nașii.', 'Rochia albă a devenit modă după nunta reginei Victoria din 1840. Înainte, mireasa purta de multe ori cea mai bună rochie a ei, în orice culoare.', 'atestat'],
+  ['Evenimente', 'La înmormântare', 'Haine sobre, telefon închis, puține vorbe. „Dumnezeu să-l ierte” sau „Condoleanțe” ajunge. Florile sunt în număr par.', 'Negrul ca doliu are rădăcini la romani, care purtau toga închisă la culoare. În alte părți, de pildă în India, culoarea doliului este albul.', 'atestat'],
+  ['Evenimente', '„La mulți ani”', 'Se spune în ziua respectivă sau după, nu înainte. La Revelion ciocnești cu cei din jur după miezul nopții, începând cu cei apropiați.', 'Că urarea dinainte aduce ghinion e o superstiție întâlnită la noi, la germani și la ruși.', 'uzanta'],
+  ['Evenimente', 'Ținuta de pe invitație', '„Black tie” înseamnă smoching, „cocktail” costum închis sau rochie scurtă elegantă, „casual” înseamnă lejer, nu neglijent. Dacă nu știi, întrebi gazda.', 'Ultimul nasture al vestei rămâne descheiat. Se spune că moda a pornit de la regele Edward al VII-lea, prea corpolent ca să-l închidă.', 'legenda']
+];
+const NUME = {atestat: 'Atestat', legenda: 'Legendă', uzanta: 'Uzanță'};
+const CAT = ['Toate', ...new Set(R.map(r => r[0]))];
+let cat = 'Toate';
+const simplu = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const reguli = () => {
+  const q = simplu($('cauta').value.trim());
+  const l = R.filter(r =>
+    (cat === 'Toate' || r[0] === cat) &&
+    simplu(r.slice(0, 4).join(' ')).includes(q));
+  $('filtre').innerHTML = CAT.map(c =>
+    `<button data-c="${c}" aria-pressed="${c === cat}">${c}</button>`).join('');
+  $('cate').textContent = l.length === 0 ? 'Nicio regulă găsită. Încearcă alt cuvânt sau alege „Toate”.'
+    : l.length === 1 ? 'O regulă' : l.length + (l.length > 19 ? ' de reguli' : ' reguli');
+  $('lista-reguli').innerHTML = l.map(r =>
+    `<article class="regula">
+     <h3>${r[1]}</h3>
+     <p>${r[2]}</p>
+     <details>
+     <summary>De unde vine</summary>
+     <span class="cert ${r[4]}">${NUME[r[4]]}</span>
+     <p>${r[3]}</p>
+     </details>
+     </article>`).join('');
+};
+$('filtre').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  cat = b.dataset.c;
+  reguli();
+  document.querySelector(`#filtre [data-c="${cat}"]`).focus();
+};
+$('cauta').oninput = reguli;
+
+/* ---------- ISTORIE ---------- */
+const TIMP = [
+  ['cca 2400 î.Hr.', 'Vizirului egiptean Ptahhotep i se atribuie cele mai vechi sfaturi de purtare păstrate, inclusiv cum să te porți ca invitat la masa unui om important.'],
+  ['Secolul al XI-lea', 'Furculița ajunge din Bizanț la Veneția și stârnește scandal. Va avea nevoie de câteva sute de ani ca să fie acceptată în toată Europa.'],
+  ['1528', 'Baldassare Castiglione publică „Curteanul”, portretul omului ideal de la curte: face totul bine, dar pare că nu se străduiește.'],
+  ['1530', 'Erasmus din Rotterdam scrie o carte de maniere pentru copii, în latină. Devine manual în toată Europa: nu te șterge pe haină, nu te arunca pe mâncare.'],
+  ['1558', 'Apare în Italia „Galateo” de Giovanni della Casa. Până azi, în italiană, „galateo” înseamnă bune maniere.'],
+  ['Secolul al XVII-lea', 'La Versailles, Ludovic al XIV-lea face din etichetă un instrument de putere. Cuvântul „étiquette” însemna bilet sau etichetă lipită. Povestea cu plăcuțele „Nu călcați iarba” e simpatică, dar nesigură.'],
+  ['1834', 'Anton Pann tipărește „Hristoitia”, un manual de bună purtare în versuri, după o lucrare grecească. E vremea când boierii trec de la divanuri și mâncat cu mâna la mese înalte și tacâmuri.'],
+  ['Secolul al XIX-lea', 'Burghezia vrea să știe cum se poartă aristocrația, iar manualele de etichetă se vând enorm. Felurile servite pe rând înmulțesc tacâmurile de pe masă.'],
+  ['1922', 'Emily Post publică în America „Etiquette”. Ideea ei, repetată de atunci: manierele sunt grija față de sentimentele celorlalți, nu alegerea furculiței.'],
+  ['După 1990', 'În România, „Codul bunelor maniere astăzi” al Aureliei Marinescu devine cartea de referință.']
+];
+$('lista-timp').innerHTML = TIMP.map(t =>
+  `<div><b>${t[0]}</b><p>${t[1]}</p></div>`).join('');
+
+/* ---------- IN LUME ---------- */
+const LUME = [
+  ['Japonia', 'Sorbitul zgomotos al tăiețeilor e acceptat. Bețișoarele nu se înfig vertical în orez, fiindcă amintesc de ritualul funerar. Bacșișul nu se obișnuiește.'],
+  ['China', 'Cartea de vizită și cadoul se dau cu ambele mâini. Ceasul e un cadou de evitat: expresia sună ca „a însoți pe cineva la moarte”.'],
+  ['India și țările arabe', 'Se mănâncă și se dă mâna cu dreapta. Stânga e considerată necurată.'],
+  ['Franța', 'Mâinile stau la vedere, pe marginea mesei, nu în poală. Pâinea se pune direct pe fața de masă, iar într-un magazin intri cu „Bonjour”.'],
+  ['Germania', 'La ciocnit te uiți neapărat în ochii fiecăruia. Cinci minute de întârziere se observă.'],
+  ['Ungaria', 'Mulți evită să ciocnească halbele de bere. Legenda spune că austriecii au ciocnit așa după execuția generalilor la Arad, în 1849.'],
+  ['Italia', 'Cappuccino-ul se bea dimineața, nu după masa de prânz. Parmezanul peste paste cu pește îi face pe mulți să ofteze.'],
+  ['Marea Britanie', 'Coada e sfântă. Dacă te calcă cineva pe picior, probabil își cer scuze amândoi.'],
+  ['Bulgaria', 'Tradițional, clătinatul capului dintr-o parte în alta înseamnă „da”, iar datul din cap în sus înseamnă „nu”.'],
+  ['Thailanda', 'Nu atingi capul nimănui, nici al copiilor, și nu îndrepți talpa spre oameni sau spre statuile lui Buddha.'],
+  ['Statele Unite', 'Se taie mâncarea, se lasă cuțitul și se mută furculița în dreapta. Bacșișul la restaurant e practic obligatoriu, de obicei 18-20%.'],
+  ['Turcia', 'Ceaiul oferit e semn de ospitalitate și se primește. Lingurița pusă peste pahar arată că nu mai vrei.']
+];
+$('lista-lume').innerHTML = LUME.map(t =>
+  `<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+
+/* ---------- TEST: intrebare, raspuns corect, gresit, gresit, explicatie ---------- */
+const Q = [
+  ['Cine întinde primul mâna?', 'Femeia, vârstnicul sau superiorul', 'Întotdeauna bărbatul', 'Cel care a salutat primul', 'Celălalt așteaptă gestul lor.'],
+  ['Care farfurioară de pâine e a ta?', 'Cea din stânga', 'Cea din dreapta', 'Cea mai apropiată', 'Pâinea la stânga, băutura la dreapta.'],
+  ['Ai mai multe furculițe. Cu care începi?', 'Cu cea din exterior', 'Cu cea de lângă farfurie', 'Cu cea mai mare', 'Se merge din exterior spre farfurie.'],
+  ['Cum arăți că ai terminat de mâncat?', 'Tacâmurile paralele, spre ora 4-5', 'Tacâmurile în cruce', 'Tacâmurile puse pe șervet', 'Poziția paralelă îi spune ospătarului că poate lua farfuria.'],
+  ['Cine a scris în 1530 o carte de maniere pentru copii?', 'Erasmus din Rotterdam', 'Cardinalul Richelieu', 'Anton Pann', 'Cartea a ajuns manual în toată Europa.'],
+  ['De ce ciocnim paharele?', 'Originea nu se cunoaște sigur', 'S-a dovedit că era contra otrăvii', 'A poruncit-o Ludovic al XIV-lea', 'Povestea cu otrava e o legendă foarte răspândită.'],
+  ['Câte flori duci gazdei, în România?', 'Un număr impar', 'Un număr par', 'Exact o duzină', 'Numărul par se păstrează pentru înmormântare.'],
+  ['Cum se mănâncă pâinea la o masă elegantă?', 'Se rupe cu mâna câte puțin', 'Se taie cu cuțitul', 'Se mușcă din felie', 'Rupi doar bucata pe care o mănânci atunci.'],
+  ['Cum au reacționat clericii din Italia la furculiță, în secolul al XI-lea?', 'Au criticat-o ca pe un lux păcătos', 'Au cerut-o în mănăstiri', 'Au folosit-o la slujbă', 'Argumentul lor: omul are deja degete.'],
+  ['Unde lași șervetul dacă te ridici pentru scurt timp?', 'Pe scaun', 'Pe farfurie', 'Pe spătarul vecinului', 'Pe masă, în stânga farfuriei, îl pui abia la final.'],
+  ['Cine intră primul în restaurant, după codul clasic?', 'Bărbatul', 'Femeia', 'Cel mai tânăr', 'Apoi ține ușa. În alte clădiri, femeia intră prima.'],
+  ['Se întrerupe convorbirea telefonică. Cine sună din nou?', 'Cel care a sunat primul', 'Cel care a fost sunat', 'Cel mai tânăr', 'Așa nu sunați amândoi deodată și nu găsiți ocupat.'],
+  ['Ce înseamnă R.S.V.P.?', 'Răspundeți, vă rog', 'Ținută de seară', 'Intrare doar cu invitație', 'Din franceză: Répondez s’il vous plaît.'],
+  ['Ce a cerut Ludovic al XIV-lea în 1669?', 'Cuțite cu vârful rotunjit', 'Furculițe de aur la toți', 'Interzicerea vinului la masă', 'Mai puține vârfuri ascuțite, mai puține accidente și dueluri.'],
+  ['Pe cine prezinți cui?', 'Pe cel tânăr celui în vârstă', 'Pe cel în vârstă celui tânăr', 'Nu contează deloc', 'Persoana mai importantă află prima cu cine vorbește.'],
+  ['Unde NU înfigi bețișoarele în orez?', 'În Japonia', 'Nicăieri nu deranjează', 'Doar în Italia', 'Bețișoarele verticale amintesc de ritualul funerar.'],
+  ['Cine a spus, se zice, că punctualitatea e politețea regilor?', 'Ludovic al XVIII-lea', 'Napoleon', 'Carol I', 'Vorba îi este atribuită lui.'],
+  ['De când e la modă rochia albă de mireasă?', 'După nunta reginei Victoria, 1840', 'Din Roma antică', 'După Primul Război Mondial', 'Înainte se purta adesea cea mai bună rochie, în orice culoare.'],
+  ['Cum se umple lingura de supă, după eticheta clasică?', 'Cu mișcarea dinspre tine în afară', 'Cu mișcarea spre tine', 'Înclinând farfuria spre tine', 'Dacă picură, picură în farfurie, nu pe haine.'],
+  ['La ce oră ajungi, dacă ești invitat acasă la cineva la 19?', 'Între 19:00 și 19:10', 'La 18:40, ca să ajuți', 'Pe la 20:00', 'Prea devreme încurcă la fel de mult ca prea târziu.'],
+  ['Cu ce cuvânt voia Bell să se răspundă la telefon?', 'Ahoy', 'Alo', 'Bonjour', 'A câștigat „hello”, susținut de Edison.'],
+  ['De unde vine „dumneavoastră”?', 'Din „domnia voastră”', 'Din „Dumnezeu”', 'Din franceză', 'Era formula de adresare către un domn.'],
+  ['Cine plătește la restaurant?', 'Cel care a invitat', 'Întotdeauna bărbatul', 'Cel care a comandat mai mult', 'Gazda poartă grija mesei.'],
+  ['Ce a tipărit Anton Pann în 1834?', '„Hristoitia”, despre buna purtare', 'Primul ziar de modă', 'O carte de bucate franceză', 'Un manual de maniere în versuri.'],
+  ['Cine propune trecerea la „tu”?', 'Vârstnicul, femeia sau superiorul', 'Cel mai tânăr', 'Cine vorbește primul', 'Până atunci rămâi la „dumneavoastră”.'],
+  ['Cât umpli paharul de vin roșu?', 'Cam o treime', 'Până la buză', 'Trei sferturi', 'Rămâne loc pentru aromă și nu dai pe tine.']
+];
+const NR = 10;
+const amesteca = a => {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+let T;
+const testNou = () => {
+  // intai intrebarile care n-au fost in runda trecuta
+  const vechi = T ? T.l.map(x => x.q) : [];
+  const toate = amesteca(Q.map((_, i) => i));
+  const l = [...toate.filter(i => !vechi.includes(i)), ...toate.filter(i => vechi.includes(i))].slice(0, NR);
+  T = {l: l.map(q => ({q, o: amesteca([1, 2, 3]), a: 0})), n: 0};
+  test();
+};
+const test = () => {
+  const z = $('zona-test');
+  if (T.n >= NR) {
+    const s = T.l.filter(x => x.a === 1).length;
+    const gres = T.l.filter(x => x.a !== 1);
+    z.innerHTML =
+      `<p class="scor">${s} / ${NR}</p>
+       <h3>${s === NR ? 'Fără greșeală. Poți sta la masă cu regii.' : s >= 7 ? 'Foarte bine, mai sunt câteva finețuri.' : s >= 4 ? 'Baza există. Citește mai jos ce ai ratat.' : 'Mai aruncă un ochi pe reguli și încearcă din nou.'}</h3>
+       ${gres.map(x => `<div class="regula"><b>${Q[x.q][0]}</b><p>${Q[x.q][1]}. ${Q[x.q][4]}</p></div>`).join('')}
+       <button class="gold" id="iar">Alte 10 întrebări</button>`;
+    $('iar').onclick = testNou;
+    return;
+  }
+  const x = T.l[T.n], q = Q[x.q];
+  z.innerHTML =
+    `<div class="bara"><i style="width:${(T.n + (x.a ? 1 : 0)) / NR * 100}%"></i></div>
+     <p>Întrebarea ${T.n + 1} din ${NR}</p>
+     <h3>${q[0]}</h3>
+     <div class="rasp">${x.o.map(k =>
+       `<button data-k="${k}" ${x.a ? 'disabled' : ''} class="${x.a && k === 1 ? 'bun' : x.a === k ? 'rau' : ''}">${q[k]}</button>`).join('')}</div>
+     ${x.a ? `<p role="status"><b>${x.a === 1 ? 'Corect.' : 'Nu chiar.'}</b> ${q[4]}</p>
+     <button class="gold" id="mai">${T.n === NR - 1 ? 'Vezi scorul' : 'Mai departe'}</button>` : ''}`;
+  z.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+    x.a = +b.dataset.k;
+    test();
+    $('mai').focus();
+  });
+  if (x.a) $('mai').onclick = () => {
+    T.n++;
+    test();
+  };
+};
+
+/* ---------- PORNIRE ---------- */
+const start = d => {
+  if (d && d.T) {
+    T = d.T;
+    cat = d.cat;
+    $('cauta').value = d.q;
+    test();
+  } else testNou();
+  arata(d && d.ob || 0);
+  reguli();
+};
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({T, cat, ob, q: $('cauta').value}));
+if (hot && hot.ready) hot.ready(start);
+else start(hot && hot.data);
+}
+</script>
+</body>
+</html>
