@@ -65,6 +65,8 @@ iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   #lista { grid-template-columns: 1fr 1fr; }
   #lista b { font-size: 34px; }
   #lista a { padding-left: 36px; }
+  #lista a:last-child:nth-child(odd) { grid-column: 1 / -1; padding-right: 30%; }
+  #lista a:last-child:nth-child(odd) svg { width: 25%; }
 }
 </style>
 </head>
@@ -107,6 +109,46 @@ var PROGRAME = [
     text: 'Lumea și România, războaie, conducători',
     fond: '#7a1f33',
     desen: '<path d="M40 40l56-28 56 28z" fill="#f2b632"/><path d="M44 40h104v9H44zM38 100h116v11H38z" fill="#f7d484"/><path d="M52 50h14v50H52zM78 50h14v50H78zM104 50h14v50h-14zM130 50h14v50h-14z" fill="#fff1cf"/><path d="M62 50h4v50h-4zM88 50h4v50h-4zM114 50h4v50h-4zM140 50h4v50h-4z" fill="#d9b25c"/>'
+  },
+  {
+    id: 'stiinta',
+    fisier: 'descoperiri.html',
+    nume: 'Mari descoperiri',
+    text: 'Știință, premii Nobel, laborator',
+    fond: '#b53d0a',
+    desen: '<path d="M82 14h26v6h-4v30l30 52q4 10-8 10H64q-12 0-8-10l30-52V20h-4z" fill="#fff"/><path d="M76 72h38l17 29q3 7-5 7H64q-8 0-5-7z" fill="#ffc531"/><circle cx="84" cy="90" r="6" fill="#fff"/><circle cx="102" cy="96" r="4" fill="#fff"/><circle cx="98" cy="80" r="3" fill="#fff"/><circle cx="124" cy="26" r="5" fill="#ffc531"/><circle cx="138" cy="44" r="3.500" fill="#ffc531"/>'
+  },
+  {
+    id: 'romana',
+    fisier: 'limba_romana.html',
+    nume: 'Limba română',
+    text: 'Cum e corect, proverbe, cuvinte',
+    fond: '#a3195b',
+    desen: '<path d="M44 14h102q12 0 12 12v56q0 12-12 12H92l-24 20V94H44q-12 0-12-12V26q0-12 12-12z" fill="#fff"/><text x="95" y="79" text-anchor="middle" font-family="Georgia,serif" font-size="68" font-weight="700" fill="#a3195b">ă</text>'
+  },
+  {
+    id: 'cer',
+    fisier: 'cerul_de_azi.html',
+    nume: 'Cerul de azi',
+    text: 'Luna, planetele, harta stelelor',
+    fond: '#27357d',
+    desen: '<path d="M112 16a46 46 0 1 0 34 70a38 38 0 1 1-34-70z" fill="#ffc94d"/><path d="M140 22l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/><path d="M50 74l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/><circle cx="122" cy="62" r="3" fill="#fff"/><circle cx="56" cy="30" r="3" fill="#fff"/>'
+  },
+  {
+    id: 'corp',
+    fisier: 'corpul_omenesc.html',
+    nume: 'Corpul omenesc',
+    text: 'Model 3D, prim ajutor, probe',
+    fond: '#40525d',
+    desen: '<circle cx="95" cy="26" r="16" fill="#f2c9a8"/><path d="M70 48h50q16 0 17 16l3 40q0 7-6 7t-7-7l-3-30v46H66V74l-3 30q-1 7-7 7t-6-7l3-40q1-16 17-16z" fill="#f2c9a8"/><path d="M95 92l-15-15q-7-9 1-16 8-5 14 3 6-8 14-3 8 7 1 16z" fill="#d8343a"/>'
+  },
+  {
+    id: 'muzica',
+    fisier: 'muzica.html',
+    nume: 'Muzica',
+    text: 'Pian, orchestră, compozitori',
+    fond: '#6b3f22',
+    desen: '<rect x="28" y="22" width="134" height="80" rx="6" fill="#fff"/><path d="M61.500 22v80M95 22v80M128.500 22v80" stroke="#6b3f22" stroke-width="3"/><path d="M52 22h19v46H52zM85.500 22h19v46h-19zM119 22h19v46h-19z" fill="#1b181f"/><path d="M28 22h134v5H28z" fill="#d8343a"/>'
   },
   {
     id: 'ziua',
