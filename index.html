@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>Pauză</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Atlas, istorie, ziua în istorie și bune maniere, pentru câteva minute de pauză.">
+<meta name="description" content="Atlas, istorie, sărbători, bune maniere și fotbal, pentru câteva minute de pauză.">
 <meta property="og:title" content="Pauză">
-<meta property="og:description" content="Atlas, istorie, ziua în istorie și bune maniere, pentru câteva minute de pauză.">
+<meta property="og:description" content="Atlas, istorie, sărbători, bune maniere și fotbal, pentru câteva minute de pauză.">
 <meta name="theme-color" content="#14202b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36,7 +36,7 @@ header { display: flex; align-items: center; gap: 14px; padding: 16px 20px 14px;
 header img { width: 52px; height: 52px; border-radius: 12px; }
 h1 { margin: 0; font-size: 30px; line-height: 1.05; font-weight: 800; }
 #data { color: #b9c8d4; }
-#lista { flex: 1; display: grid; grid-auto-rows: minmax(118px, 1fr); }
+#lista { flex: 1; display: grid; grid-auto-rows: minmax(106px, 1fr); }
 #lista a {
   position: relative;
   display: flex;
@@ -89,6 +89,7 @@ iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 <script>
 // ------------------------------------------------------------
 // LISTA PROGRAMELOR. Pentru unul nou: urci fisierul HTML si adaugi aici un bloc.
+// 'fisier' = pagina urcata langa index.html;  'link' = program aflat pe alt server.
 // ------------------------------------------------------------
 var PROGRAME = [
   {
@@ -116,12 +117,28 @@ var PROGRAME = [
     desen: '<rect x="48" y="20" width="94" height="92" rx="8" fill="#fff"/><path d="M48 28q0-8 8-8h78q8 0 8 8v16H48z" fill="#e0523f"/><path d="M68 12v16M122 12v16" stroke="#0a3f38" stroke-width="7" stroke-linecap="round"/><text x="95" y="96" text-anchor="middle" font-size="46" font-weight="800" fill="#14202b" font-family="Arial">@ZI@</text>'
   },
   {
+    id: 'sarbatori',
+    fisier: 'calendar_ortodox.html',
+    nume: 'Calendar ortodox',
+    text: 'Sărbători, posturi și dezlegări',
+    fond: '#5b3580',
+    desen: '<path d="M50 62h90v50H50z" fill="#fff"/><path d="M68 62V46q0-18 27-30 27 12 27 30v16z" fill="#f2b632"/><path d="M93 0h4v16h-4zM88 5h14v4H88z" fill="#f2b632"/><path d="M84 112V90q0-11 11-11t11 11v22z" fill="#5b3580"/><path d="M60 78q0-6 5-6t5 6v16H60zM120 78q0-6 5-6t5 6v16h-10z" fill="#b79bd0"/><path d="M44 112h102v6H44z" fill="#d9c7e8"/>'
+  },
+  {
     id: 'maniere',
     fisier: 'bune_maniere.html',
     nume: 'Bune maniere',
     text: 'La masă, în vizită, și de unde vin obiceiurile',
     fond: '#99600a',
     desen: '<circle cx="95" cy="62" r="42" fill="#fff"/><circle cx="95" cy="62" r="28" fill="#f3e7d3"/><path d="M30 20v24q0 8 7 10v56h7V54q7-2 7-10V20h-4v22h-4V20h-5v22h-4V20z" fill="#3a2302"/><path d="M146 20q14 10 12 44h-6v46h-6z" fill="#3a2302"/>'
+  },
+  {
+    id: 'fotbal',
+    link: 'https://hd56fox.firstcloudit.com/versiune/fotbal/web/index.html',
+    nume: 'Statistici fotbal',
+    text: 'Clasamente, echipe, jucători din 7 ligi',
+    fond: '#2e7d32',
+    desen: '<circle cx="95" cy="62" r="50" fill="#fff"/><path d="M95 42l19 14-7 22H83l-7-22z" fill="#14202b"/><path d="M95 42V22M114 56l20-8M107 78l13 17M83 78l-13 17M76 56l-20-8" stroke="#14202b" stroke-width="4"/><path d="M80 14.300q15-5 30 0l-15 12zM145 60q-1 16-9 28l-9-16zM45 60q1 16 9 28l9-16zM76 108q19 8 38 0l-7-14H83z" fill="#14202b"/>'
   }
 ];
 
@@ -130,7 +147,7 @@ var azi = new Date();
 
 $('data').textContent = azi.toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 $('lista').innerHTML = PROGRAME.map(function (p) {
-  return '<a href="#' + p.id + '" style="background:' + p.fond + '">' +
+  return '<a href="' + (p.link ? p.link + '" target="_blank" rel="noopener' : '#' + p.id) + '" style="background:' + p.fond + '">' +
     '<b>' + p.nume + '</b><span>' + p.text + '</span>' +
     '<svg viewBox="20 0 145 124" aria-hidden="true">' + p.desen.replace('@ZI@', azi.getDate()) + '</svg></a>';
 }).join('');
@@ -138,7 +155,7 @@ $('lista').innerHTML = PROGRAME.map(function (p) {
 // ---------- deschide / inchide un program (merge si butonul Inapoi al telefonului) ----------
 var dinStart = false;
 function arata() {
-  var p = PROGRAME.filter(function (x) { return '#' + x.id === location.hash; })[0];
+  var p = PROGRAME.filter(function (x) { return x.fisier && '#' + x.id === location.hash; })[0];
   var vechi = document.querySelector('iframe');
   if (vechi) vechi.remove();
   $('start').hidden = !!p;
@@ -163,7 +180,7 @@ function arata() {
   f.src = p.fisier;
   $('prog').appendChild(f);
 }
-$('lista').addEventListener('click', function () { dinStart = true; });
+$('lista').addEventListener('click', function (e) { if (!e.target.closest('a[target]')) dinStart = true; });
 $('inapoi').onclick = function () {
   if (dinStart) { dinStart = false; history.back(); }
   else location.replace('#');
@@ -194,7 +211,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' || location.h
   navigator.serviceWorker.register('sw.js').then(function () {
     return navigator.serviceWorker.ready;
   }).then(function (r) {
-    r.active.postMessage(PROGRAME.map(function (p) { return p.fisier; }));
+    r.active.postMessage(PROGRAME.map(function (p) { return p.fisier; }).filter(Boolean));
   }).catch(function () {});
 }
 </script>
